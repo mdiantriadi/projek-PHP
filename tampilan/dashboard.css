@@ -1,0 +1,89 @@
+/* Ringkasan penjualan pada dashboard admin */
+.panel807 {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    align-items: center;
+    gap: 26px;
+    padding: 24px;
+    background: white;
+    border: 1px solid #e4e8ef;
+    border-radius: 20px;
+    color: #171b26;
+    margin: 0 0 22px;
+    box-shadow: 0 6px 24px #19223808;
+}
+.panel807 small {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    font-weight: 800;
+    color: #606b82;
+}
+.panel807 h3 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    margin: 6px 0;
+}
+.panel807 a {
+    font-size: 13px;
+    font-weight: 700;
+    color: #252d3c;
+    text-decoration: none;
+}
+.panel807 a:hover {
+    text-decoration: underline;
+}
+.panel807 > a {
+    border-left: 1px solid #e3e7ef;
+    padding-left: 20px;
+    line-height: 2.1;
+}
+.panel807 strong {
+    display: inline-block;
+    text-align: center;
+    background: #fff3c3;
+    color: #624b00;
+    min-width: 32px;
+    border-radius: 8px;
+    margin: 2px 8px 2px 0;
+}
+.grafik807 {
+    display: flex;
+    justify-content: space-around;
+    gap: 5px;
+    align-items: end;
+}
+.grafik807 div {
+    flex: 1;
+    text-align: center;
+    color: #52607a;
+    font-size: 11px;
+    font-weight: 700;
+}
+.grafik807 i {
+    display: block;
+    background: #272f40;
+    border-radius: 6px 6px 2px 2px;
+    margin: 5px auto;
+    width: 76%;
+    max-width: 44px;
+}
+.grafik807 div:last-child i {
+    background: #ffd43b;
+}
+@media (max-width: 1000px) {
+    .panel807 {
+        grid-template-columns: 1fr 1fr;
+    }
+    .panel807 > a {
+        grid-column: 1/-1;
+        border: none;
+        padding: 0;
+    }
+}
+@media (max-width: 600px) {
+    .panel807 {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+}

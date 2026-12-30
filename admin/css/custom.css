@@ -1,0 +1,1801 @@
+/* =========================================
+   807 GARAGE - MODERN DASHBOARD
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --garage-yellow: #FFD43B;
+    --garage-black: #111318;
+    --garage-bg: #F5F6FA;
+    --garage-card: #FFFFFF;
+    --garage-text: #191D29;
+    --garage-muted: #737B8C;
+    --garage-border: #E8EBF2;
+    --garage-green: #10B981;
+    --garage-red: #F43F5E;
+    --garage-purple: #8B5CF6;
+    --garage-radius: 20px;
+    --garage-shadow: 0 5px 24px rgba(25,33,61,0.055);
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 14px;
+    color: var(--garage-text);
+    background-color: var(--garage-bg) !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-main {
+    background-color: var(--garage-bg);
+    min-width: 0;
+}
+
+.app-content {
+    padding: 0 22px 25px;
+}
+
+.app-content-header {
+    padding: 28px 22px 22px !important;
+}
+
+.app-content-header h1 {
+    font-weight: 800 !important;
+    font-size: 27px !important;
+    letter-spacing: -0.9px;
+    color: var(--garage-text);
+}
+
+.app-content-header p {
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+a {
+    text-decoration: none;
+}
+
+::selection {
+    background: #FFD43B;
+    color: #111318;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B8BECA;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9199AA;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.app-sidebar {
+    background: #111318 !important;
+    border-right: none !important;
+    box-shadow: none !important;
+}
+
+.sidebar-brand {
+    height: 80px;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+}
+
+.sidebar-brand .brand-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.sidebar-brand .brand-text {
+    font-size: 21px;
+    font-weight: 800 !important;
+    color: #FFFFFF !important;
+    letter-spacing: -0.5px;
+}
+
+.sidebar-brand .text-warning {
+    color: #FFD43B !important;
+}
+
+.sidebar-wrapper {
+    padding: 10px 12px 25px;
+}
+
+.sidebar-wrapper > .border-bottom {
+    background: #1D2028;
+    border: 1px solid rgba(255,255,255,0.06) !important;
+    border-radius: 16px;
+    margin: 8px 0 20px;
+}
+
+.sidebar-wrapper .nav-header {
+    color: #9299AB !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.8px;
+    padding: 23px 15px 12px;
+}
+
+.app-sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #BBC1D0 !important;
+    border-radius: 13px !important;
+    padding: 13px 15px !important;
+    margin-bottom: 5px !important;
+    font-weight: 500;
+    font-size: 13px;
+    transition: all 0.22s ease !important;
+}
+
+.app-sidebar .nav-link p {
+    margin: 0;
+}
+
+.app-sidebar .nav-link:hover {
+    background-color: #262A34 !important;
+    color: #FFFFFF !important;
+}
+
+.app-sidebar .nav-link.active {
+    background: #FFD43B !important;
+    color: #16181D !important;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(255,212,59,0.14);
+}
+
+.app-sidebar .nav-link.active i {
+    color: #16181D !important;
+}
+
+.app-sidebar .nav-icon {
+    font-size: 18px;
+}
+
+.app-sidebar .nav-treeview {
+    padding-left: 12px;
+}
+
+.app-sidebar .nav-treeview .nav-link {
+    font-size: 12px;
+    padding: 11px 15px !important;
+}
+
+.app-sidebar .nav-treeview .nav-link.active {
+    background: rgba(255,212,59,0.12) !important;
+    color: #FFD43B !important;
+    box-shadow: none;
+}
+
+.app-sidebar .nav-treeview .nav-link.active i {
+    color: #FFD43B !important;
+}
+
+.app-sidebar .nav-link.text-danger {
+    color: #FF7188 !important;
+}
+
+.app-sidebar .nav-link.text-danger:hover {
+    background: rgba(244,63,94,0.12) !important;
+}
+
+.sidebar-wrapper .text-truncate {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.5;
+    text-transform: capitalize;
+}
+
+/* =========================================
+   HEADER / NAVBAR
+========================================= */
+
+.app-header {
+    background: var(--garage-card) !important;
+    border-bottom: 1px solid var(--garage-border) !important;
+    min-height: 72px;
+    padding: 10px 20px;
+    box-shadow: none;
+}
+
+.app-header .nav-link {
+    color: var(--garage-text);
+    font-weight: 500;
+    font-size: 13px;
+    border-radius: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.app-header .nav-link:hover {
+    background: var(--garage-bg);
+}
+
+.app-header .nav-link .text-primary {
+    color: #D99A00 !important;
+}
+
+.app-header .bi-person-circle {
+    color: var(--garage-text) !important;
+}
+
+.app-header .dropdown-menu {
+    border: 1px solid var(--garage-border) !important;
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.1) !important;
+}
+
+.app-header .dropdown-toggle span {
+    text-transform: capitalize;
+}
+
+.dropdown-item {
+    padding: 11px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* =========================================
+   CARD
+========================================= */
+
+.card {
+    background: var(--garage-card);
+    border: 1px solid var(--garage-border) !important;
+    border-radius: var(--garage-radius) !important;
+    box-shadow: var(--garage-shadow) !important;
+    transition: box-shadow 0.25s ease;
+}
+
+.card-header {
+    background: transparent !important;
+    border-bottom: 1px solid var(--garage-border);
+    padding: 21px 23px !important;
+    border-radius: 20px 20px 0 0 !important;
+}
+
+.card-title {
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    letter-spacing: -0.3px;
+    color: var(--garage-text);
+}
+
+.card-body {
+    padding: 23px;
+}
+
+.card-footer {
+    background: transparent;
+    padding: 18px 23px;
+    border-top: 1px solid var(--garage-border);
+    border-radius: 0 0 20px 20px !important;
+}
+
+/* =========================================
+   DASHBOARD STATISTICS
+========================================= */
+
+.small-box {
+    border-radius: 20px !important;
+    overflow: hidden;
+    box-shadow: none !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+}
+
+.small-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.09) !important;
+}
+
+.small-box .inner {
+    padding: 24px;
+}
+
+.small-box h3 {
+    font-size: 36px !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+    margin-bottom: 7px;
+}
+
+.small-box p {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.small-box .small-box-icon {
+    opacity: 0.4 !important;
+    font-size: 60px !important;
+    top: 20px;
+    right: 20px;
+}
+
+/* Total Produk */
+
+.small-box.text-bg-primary {
+    background: #DFEAFF !important;
+    color: #2758C6 !important;
+}
+
+/* Total Kategori */
+
+.small-box.text-bg-success {
+    background: #D9F7EA !important;
+    color: #087A52 !important;
+}
+
+/* Total Brand */
+
+.small-box.text-bg-warning {
+    background: #FFF1BF !important;
+    color: #936000 !important;
+}
+
+/* Total Distributor */
+
+.small-box.text-bg-danger {
+    background: #EEE3FF !important;
+    color: #7540C0 !important;
+}
+
+.small-box .small-box-footer {
+    background: rgba(0,0,0,0.035) !important;
+    color: inherit !important;
+    padding: 12px !important;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.small-box .small-box-footer:hover {
+    background: rgba(0,0,0,0.08) !important;
+}
+
+/* =========================================
+   INFO BOX
+========================================= */
+
+.info-box {
+    background: var(--garage-card);
+    border-radius: 18px !important;
+    padding: 17px !important;
+    border: 1px solid var(--garage-border);
+    box-shadow: var(--garage-shadow) !important;
+    align-items: center;
+    min-height: 105px;
+    transition: transform 0.22s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-3px);
+}
+
+.info-box .info-box-icon {
+    width: 55px !important;
+    height: 55px !important;
+    min-width: 55px;
+    border-radius: 16px !important;
+    font-size: 24px;
+    box-shadow: none !important;
+}
+
+.info-box .info-box-content {
+    padding-left: 16px;
+    min-width: 0;
+}
+
+.info-box .info-box-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--garage-muted);
+    white-space: normal;
+}
+
+.info-box .info-box-number {
+    margin-top: 5px;
+    font-size: 20px !important;
+    font-weight: 800;
+    color: var(--garage-text);
+    letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
+}
+
+.info-box-icon.text-bg-primary {
+    background: #DFEAFF !important;
+    color: #346CF5 !important;
+}
+
+.info-box-icon.text-bg-success {
+    background: #D9F7EA !important;
+    color: #0B9362 !important;
+}
+
+.info-box-icon.text-bg-warning {
+    background: #FFF1BF !important;
+    color: #B47B00 !important;
+}
+
+.info-box-icon.text-bg-danger {
+    background: #FFE2E8 !important;
+    color: #E5385B !important;
+}
+
+.info-box-icon.text-bg-info {
+    background: #EEE3FF !important;
+    color: #8650DC !important;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.btn {
+    border-radius: 12px !important;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 11px 18px;
+    transition: all 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn-sm {
+    padding: 8px 13px !important;
+    font-size: 12px !important;
+    border-radius: 10px !important;
+}
+
+.btn-primary {
+    background: #FFD43B !important;
+    border-color: #FFD43B !important;
+    color: #15171C !important;
+}
+
+.btn-primary:hover {
+    background: #F5C518 !important;
+    border-color: #F5C518 !important;
+    color: #15171C !important;
+    box-shadow: 0 5px 14px rgba(255,212,59,0.28);
+}
+
+.btn-success {
+    background: #087F59 !important;
+    border-color: #087F59 !important;
+    color: white !important;
+}
+
+.btn-success:hover {
+    background: #066947 !important;
+}
+
+.btn-warning {
+    background: #FFF1BF !important;
+    color: #805500 !important;
+    border-color: transparent !important;
+}
+
+.btn-danger {
+    background: #FFE2E8 !important;
+    color: #B91C40 !important;
+    border-color: transparent !important;
+}
+
+.btn-danger:hover {
+    background: #F43F5E !important;
+    color: white !important;
+}
+
+.btn-info {
+    background: #DFEAFF !important;
+    color: #2758C6 !important;
+    border-color: transparent !important;
+}
+
+.btn-secondary {
+    background: #EAECEF !important;
+    color: #394150 !important;
+    border-color: transparent !important;
+}
+
+.btn-secondary:hover {
+    background: #DDE1E8 !important;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table {
+    font-size: 13px;
+    margin-bottom: 0;
+    color: var(--garage-text);
+
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--garage-text);
+    --bs-table-striped-bg: transparent;
+    --bs-table-striped-color: var(--garage-text);
+    --bs-table-hover-bg: rgba(255,212,59,0.08);
+    --bs-table-hover-color: var(--garage-text);
+}
+
+.table > :not(caption) > * > * {
+    padding: 15px 14px;
+    vertical-align: middle;
+}
+
+.table-bordered,
+.table-bordered > :not(caption) > *,
+.table-bordered > :not(caption) > * > * {
+    border-width: 0;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--garage-border);
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.table thead.table-dark {
+    --bs-table-bg: var(--garage-bg);
+    --bs-table-color: var(--garage-text);
+    --bs-table-border-color: transparent;
+}
+
+.table thead th {
+    background-color: var(--garage-bg) !important;
+    color: var(--garage-muted) !important;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: none !important;
+}
+
+.table thead th:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+.table thead th:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+.table tbody td {
+    border-color: var(--garage-border);
+    font-weight: 500;
+}
+
+.table img {
+    border-radius: 15px !important;
+}
+
+/* =========================================
+   BADGE
+========================================= */
+
+.badge {
+    border-radius: 9px !important;
+    padding: 7px 11px;
+    font-size: 11px !important;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+}
+
+.badge.text-bg-primary {
+    background: #DFEAFF !important;
+    color: #2758C6 !important;
+}
+
+.badge.text-bg-success {
+    background: #D9F7EA !important;
+    color: #087A52 !important;
+}
+
+.badge.text-bg-warning {
+    background: #FFF1BF !important;
+    color: #805500 !important;
+}
+
+.badge.text-bg-danger {
+    background: #FFE2E8 !important;
+    color: #B91C40 !important;
+}
+
+/* =========================================
+   FORM INPUT
+========================================= */
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: var(--garage-text);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--garage-card);
+    color: var(--garage-text);
+    border: 1px solid var(--garage-border);
+    border-radius: 12px !important;
+    padding: 12px 15px;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--garage-card);
+    color: var(--garage-text);
+    border-color: #FFD43B !important;
+    box-shadow: 0 0 0 4px rgba(255,212,59,0.15) !important;
+}
+
+.input-group-text {
+    background: var(--garage-bg);
+    border-color: var(--garage-border);
+    color: var(--garage-muted);
+    border-radius: 12px;
+}
+
+.input-group > .input-group-text:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+.input-group > .input-group-text:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+.input-group > .form-control:not(:first-child) {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+.input-group > .form-control:not(:last-child) {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+/* =========================================
+   DATATABLES
+========================================= */
+
+div.dt-container {
+    font-size: 13px;
+}
+
+div.dt-container .dt-search input,
+div.dt-container .dt-length select {
+    border: 1px solid var(--garage-border) !important;
+    background: var(--garage-card) !important;
+    color: var(--garage-text) !important;
+    border-radius: 11px !important;
+    padding: 10px 14px !important;
+    outline: none;
+}
+
+div.dt-container .dt-search input:focus {
+    border-color: #FFD43B !important;
+    box-shadow: 0 0 0 3px rgba(255,212,59,0.15);
+}
+
+div.dt-container .dt-paging .dt-paging-button {
+    border-radius: 10px !important;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+div.dt-container .dt-paging .dt-paging-button.current {
+    background: #FFD43B !important;
+    border-color: #FFD43B !important;
+    color: #111318 !important;
+}
+
+/* =========================================
+   ALERT DAN MODAL
+========================================= */
+
+.alert {
+    border-radius: 16px !important;
+    padding: 18px 20px;
+    border: none !important;
+}
+
+.modal-content {
+    border-radius: 22px !important;
+    border: none !important;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 20px 25px;
+}
+
+.modal-header.bg-primary {
+    background: #111318 !important;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-footer {
+    border-color: var(--garage-border);
+    padding: 18px 25px;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.breadcrumb {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.breadcrumb a {
+    color: var(--garage-muted);
+}
+
+.breadcrumb-item.active {
+    color: var(--garage-text);
+    font-weight: 600;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.app-footer {
+    background: var(--garage-card) !important;
+    color: var(--garage-muted);
+    border-top: 1px solid var(--garage-border) !important;
+    padding: 20px 30px;
+    font-size: 12px;
+}
+
+/* =========================================
+   ANIMASI HALAMAN
+========================================= */
+
+@keyframes garageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.app-content-header {
+    animation: garageFadeIn 0.35s ease-out;
+}
+
+.app-content > .container-fluid > .row,
+.app-content > .container-fluid > .card {
+    animation: garageFadeIn 0.4s ease-out;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-bs-theme="dark"] {
+    --garage-bg: #101217;
+    --garage-card: #1B1E27;
+    --garage-text: #F4F5F8;
+    --garage-muted: #A4ABBC;
+    --garage-border: #2D3240;
+    --garage-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+html[data-bs-theme="dark"] .app-sidebar {
+    background: #0C0E12 !important;
+}
+
+html[data-bs-theme="dark"] .form-control,
+html[data-bs-theme="dark"] .form-select {
+    background-color: #222631;
+    color: #F4F5F8;
+}
+
+html[data-bs-theme="dark"] .small-box.text-bg-primary {
+    background: #1B3158 !important;
+    color: #9EC3FF !important;
+}
+
+html[data-bs-theme="dark"] .small-box.text-bg-success {
+    background: #143B32 !important;
+    color: #75E6BB !important;
+}
+
+html[data-bs-theme="dark"] .small-box.text-bg-warning {
+    background: #40351C !important;
+    color: #FFDA70 !important;
+}
+
+html[data-bs-theme="dark"] .small-box.text-bg-danger {
+    background: #32264D !important;
+    color: #D1ACFF !important;
+}
+
+/* =========================================
+   807 GARAGE - HERO DASHBOARD
+========================================= */
+
+.garage-dashboard-header {
+    padding: 26px 34px 20px;
+}
+
+.garage-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 300px;
+    padding: 40px 48px;
+    border-radius: 26px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        115deg,
+        #101217 0%,
+        #1C202A 55%,
+        #292E3B 100%
+    );
+
+    box-shadow: 0 12px 35px rgba(17,19,24,0.13);
+}
+
+/* Konten sambutan */
+
+.garage-hero-content {
+    position: relative;
+    z-index: 3;
+    width: 57%;
+    min-width: 0;
+}
+
+.garage-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(255,212,59,0.12);
+    border: 1px solid rgba(255,212,59,0.20);
+    border-radius: 30px;
+    color: #FFD43B;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.garage-dot {
+    width: 7px;
+    height: 7px;
+    background: #FFD43B;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255,212,59,0.6);
+}
+
+.garage-hero-content h1 {
+    color: white;
+    font-size: clamp(30px, 3.2vw, 46px);
+    font-weight: 800;
+    line-height: 1.17;
+    letter-spacing: -1.7px;
+    margin: 0 0 15px;
+    overflow-wrap: anywhere;
+}
+
+.garage-name {
+    color: #FFD43B;
+}
+
+.garage-hero-content p {
+    color: #B7BDCA;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    line-height: 1.7;
+    max-width: 400px;
+}
+
+/* =========================================
+   TOMBOL HERO DASHBOARD
+========================================= */
+
+.garage-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.garage-btn-primary,
+.garage-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 13px;
+    padding: 13px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.garage-btn-primary {
+    color: #111318;
+    background: #FFD43B;
+    border: 1px solid #FFD43B;
+}
+
+.garage-btn-primary:hover {
+    color: #111318;
+    background: #FFE16D;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(255,212,59,0.24);
+}
+
+.garage-btn-secondary {
+    color: #FFFFFF;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+.garage-btn-secondary:hover {
+    color: #FFFFFF;
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   GAMBAR SEPATU
+========================================= */
+
+.garage-hero-image {
+    position: absolute;
+    z-index: 2;
+    width: 40%;
+    max-width: 480px;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.garage-hero-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 270px;
+    object-fit: contain;
+    transform: rotate(-15deg);
+
+    filter: drop-shadow(
+        0 25px 20px rgba(0,0,0,0.40)
+    );
+
+    animation: sneakerFloat 5s ease-in-out infinite;
+}
+
+/* Animasi sepatu melayang */
+
+@keyframes sneakerFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-15deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(-12deg);
+    }
+}
+
+/* =========================================
+   DEKORASI HERO
+========================================= */
+
+.garage-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.circle-one {
+    width: 380px;
+    height: 380px;
+    right: 3%;
+    top: -55px;
+
+    background: radial-gradient(
+        circle,
+        rgba(255,212,59,0.24),
+        rgba(255,212,59,0.03) 65%,
+        transparent 70%
+    );
+
+    z-index: 0;
+}
+
+.circle-two {
+    width: 320px;
+    height: 320px;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255,255,255,0.13);
+    z-index: 0;
+}
+
+.garage-watermark {
+    position: absolute;
+    top: 50%;
+    right: 3%;
+    transform: translateY(-50%) skew(-10deg);
+    font-size: clamp(150px, 18vw, 290px);
+    font-weight: 800;
+    letter-spacing: -18px;
+    color: rgba(255,255,255,0.055);
+    line-height: 1;
+    z-index: 1;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* =========================================
+   RINGKASAN TOKO
+========================================= */
+
+.garage-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.garage-section-title h3 {
+    color: var(--garage-text);
+    font-weight: 800;
+    font-size: 21px;
+    letter-spacing: -0.6px;
+    margin-bottom: 6px;
+}
+
+.garage-section-title p {
+    color: var(--garage-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.garage-report-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--garage-card);
+    padding: 11px 17px;
+    border: 1px solid var(--garage-border);
+    border-radius: 12px;
+    color: var(--garage-text);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.garage-report-link:hover {
+    background: #FFD43B;
+    border-color: #FFD43B;
+    color: #111318;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .garage-hero {
+        padding: 35px;
+    }
+
+    .garage-hero-content {
+        width: 60%;
+    }
+
+    .garage-hero-image {
+        width: 37%;
+        right: 4%;
+    }
+
+    .garage-hero-content h1 {
+        font-size: 32px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .app-content {
+        padding: 0 5px 15px;
+    }
+
+    .app-content-header {
+        padding: 20px 5px !important;
+    }
+
+    .app-content-header h1 {
+        font-size: 23px !important;
+    }
+
+    .app-header {
+        padding: 8px;
+        min-height: 60px;
+    }
+
+    .card {
+        border-radius: 16px !important;
+    }
+
+    .card-header,
+    .card-body,
+    .card-footer {
+        padding: 16px !important;
+    }
+
+    .small-box .inner {
+        padding: 17px;
+    }
+
+    .small-box h3 {
+        font-size: 28px !important;
+    }
+
+    .small-box p {
+        font-size: 12px;
+    }
+
+    .small-box .small-box-icon {
+        font-size: 36px !important;
+        opacity: 0.2 !important;
+    }
+
+    .info-box .info-box-number {
+        font-size: 18px !important;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+
+    .btn {
+        font-size: 12px;
+    }
+
+    .garage-dashboard-header {
+        padding: 16px 17px;
+    }
+
+    .garage-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 24px;
+        border-radius: 22px;
+    }
+
+    .garage-hero-content {
+        width: 100%;
+    }
+
+    .garage-hero-content h1 {
+        font-size: 32px;
+    }
+
+    .garage-hero-content p {
+        font-size: 13px;
+    }
+
+    .garage-hero-image {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 75%;
+        margin: 25px auto 0;
+        transform: none;
+    }
+
+    .garage-hero-image img {
+        max-height: 190px;
+    }
+
+    .garage-watermark {
+        top: auto;
+        bottom: 10px;
+        right: 12%;
+        transform: skew(-10deg);
+        font-size: 150px;
+    }
+
+    .circle-one,
+    .circle-two {
+        top: auto;
+        bottom: -60px;
+        right: -40px;
+        transform: none;
+    }
+
+    .garage-actions {
+        gap: 9px;
+    }
+
+    .garage-btn-primary,
+    .garage-btn-secondary {
+        padding: 12px 14px;
+        font-size: 12px;
+    }
+
+    .garage-section-title {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .garage-section-title h3 {
+        font-size: 19px;
+    }
+
+    .garage-section-title p {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   AKSESIBILITAS ANIMASI
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   CETAK LAPORAN
+========================================= */
+
+@media print {
+
+    .card,
+    .info-box,
+    .small-box {
+        box-shadow: none !important;
+        transform: none !important;
+    }
+
+    .app-main {
+        background: white !important;
+    }
+
+    .table th,
+    .table td {
+        border: 1px solid #333 !important;
+    }
+}
+
+/* ==========================================
+   807 GARAGE - MASTER DATA FORM
+   Tambah & Edit
+   ========================================== */
+
+.app-content:has(
+    .card-outline form input:is(
+        [name="kategori"],
+        [name="brand"],
+        [name="ukuran"],
+        [name="warna"],
+        [name="nm_distributor"]
+    )
+) {
+
+    /* Layout form */
+    & :is(.col-md-8, .col-lg-10):has(> .card.card-outline) {
+        width: 100%;
+        max-width: 760px;
+        margin-inline: auto;
+    }
+
+    & .col-lg-10:has(> .card.card-outline) {
+        max-width: 1050px;
+    }
+
+    /* Card utama */
+    & .card.card-outline {
+        background: var(--garage-card, #fff);
+        border: 1px solid var(--garage-border, #e5e9f2) !important;
+        border-radius: 24px !important;
+        overflow: hidden;
+        box-shadow: 0 10px 35px rgba(15, 23, 42, .07);
+    }
+
+    /* Header premium */
+    & .card-outline > .card-header {
+        position: relative;
+        overflow: hidden;
+        padding: 28px 32px;
+        background: linear-gradient(
+            120deg,
+            #111318 0%,
+            #202632 65%,
+            #303744 100%
+        ) !important;
+        border: none !important;
+    }
+
+    /* Watermark */
+    & .card-outline > .card-header::after {
+        content: "807";
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%) skew(-12deg);
+        font-size: 100px;
+        font-weight: 900;
+        letter-spacing: -8px;
+        color: rgba(255, 255, 255, .055);
+        pointer-events: none;
+    }
+
+    & .card-outline .card-title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        color: #fff !important;
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -.4px;
+    }
+
+    & .card-outline .card-title i {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        margin: 0 !important;
+        border-radius: 15px;
+        background: rgba(255, 212, 59, .12);
+        border: 1px solid rgba(255, 212, 59, .2);
+        color: #ffd43b !important;
+        font-size: 1.35rem;
+    }
+
+    /* Isi form */
+    & .card-outline .card-body {
+        padding: 32px;
+    }
+
+    & .card-body .mb-3 {
+        margin-bottom: 22px !important;
+    }
+
+    & .form-label {
+        display: block;
+        font-size: .88rem;
+        font-weight: 700;
+        margin-bottom: 9px;
+        color: var(--garage-text, #182033);
+    }
+
+    & .form-label .text-danger {
+        color: #f43f5e !important;
+    }
+
+    /* Input group */
+    & .input-group {
+        background: var(--garage-bg, #f5f7fb);
+        border: 1px solid var(--garage-border, #e5e9f2);
+        border-radius: 13px;
+        overflow: hidden;
+        transition: .25s ease;
+    }
+
+    & .input-group-text {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 50px;
+        background: transparent !important;
+        border: none !important;
+        color: #64748b;
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+
+    & .input-group .form-control {
+        min-height: 50px;
+        padding: 12px 15px;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        font-size: .9rem;
+        font-weight: 500;
+        color: var(--garage-text, #182033);
+    }
+
+    /* Efek ketika input dipilih */
+    & .input-group:focus-within {
+        background: var(--garage-card, #fff);
+        border-color: #ffd43b;
+        box-shadow: 0 0 0 4px rgba(255, 212, 59, .16);
+    }
+
+    & .input-group:focus-within .input-group-text {
+        color: #b77900;
+    }
+
+    /* Kode otomatis */
+    & .input-group:has(input:disabled, input[readonly]) {
+        background: #e8efff !important;
+        border-color: #dce7ff !important;
+    }
+
+    & .input-group:has(input:disabled, input[readonly])
+    :is(input, .input-group-text) {
+        color: #2458da !important;
+        font-weight: 700;
+        opacity: 1;
+    }
+
+    /* Textarea */
+    & textarea.form-control {
+        min-height: 135px;
+        padding: 16px 18px;
+        background: var(--garage-bg, #f5f7fb);
+        color: var(--garage-text, #182033);
+        border: 1px solid var(--garage-border, #e5e9f2);
+        border-radius: 14px;
+        font-size: .9rem;
+        line-height: 1.7;
+        box-shadow: none;
+        resize: vertical;
+        transition: .25s ease;
+    }
+
+    & textarea.form-control:focus {
+        background: var(--garage-card, #fff);
+        border-color: #ffd43b;
+        box-shadow: 0 0 0 4px rgba(255, 212, 59, .16);
+    }
+
+    & .form-control::placeholder {
+        color: #94a3b8;
+        font-weight: 400;
+    }
+
+    & .card-body :is(small, .form-text) {
+        display: block;
+        margin-top: 7px;
+        font-size: .79rem;
+        color: var(--garage-muted, #748096) !important;
+    }
+
+    /* Khusus distributor */
+    & .card-body h5.text-primary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--garage-text, #182033) !important;
+        font-size: 1rem;
+        font-weight: 800 !important;
+        margin-bottom: 22px !important;
+    }
+
+    & .card-body h5.text-primary i {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: #e0eaff;
+        color: #2563eb;
+        border-radius: 12px;
+        font-size: 1.12rem;
+    }
+
+    & .card-body h5.text-primary:last-of-type i {
+        background: #ede4ff;
+        color: #7c3aed;
+    }
+
+    & .card-body hr {
+        border-color: var(--garage-border, #e5e9f2);
+        opacity: 1;
+        margin: 25px 0;
+    }
+
+    /* Footer */
+    & .card-outline .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 22px 32px;
+        background: var(--garage-card, #fff) !important;
+        border-top: 1px solid var(--garage-border, #e5e9f2);
+    }
+
+    & .card-footer .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 46px;
+        padding: 12px 25px;
+        border: none !important;
+        border-radius: 13px !important;
+        font-size: .88rem;
+        font-weight: 700;
+        transition: .25s ease;
+    }
+
+    & .card-footer .btn i {
+        margin: 0 !important;
+    }
+
+    /* Tombol simpan */
+    & .card-footer :is(.btn-primary, .btn-warning) {
+        background: #ffd43b !important;
+        color: #15171d !important;
+        box-shadow: 0 4px 12px rgba(255, 212, 59, .2);
+        order: 2;
+    }
+
+    & .card-footer :is(.btn-primary, .btn-warning):hover {
+        background: #ffc107 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(255, 193, 7, .3);
+    }
+
+    /* Tombol batal */
+    & .card-footer .btn-secondary {
+        background: var(--garage-bg, #f1f4f8) !important;
+        color: var(--garage-text, #475569) !important;
+        order: 1;
+    }
+
+    & .card-footer .btn-secondary:hover {
+        background: #e2e8f0 !important;
+        color: #182033 !important;
+        transform: translateY(-2px);
+    }
+
+    /* Dark mode */
+    [data-bs-theme="dark"] & {
+        & .input-group:has(input:disabled, input[readonly]) {
+            background: #1e3051 !important;
+            border-color: #29436e !important;
+        }
+
+        & .input-group:has(input:disabled, input[readonly])
+        :is(input, .input-group-text) {
+            color: #93baff !important;
+        }
+
+        & .input-group-text {
+            color: #a5aec0;
+        }
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 767px) {
+
+        & .card.card-outline {
+            border-radius: 18px !important;
+        }
+
+        & .card-outline > .card-header {
+            padding: 20px;
+        }
+
+        & .card-outline > .card-header::after {
+            font-size: 75px;
+        }
+
+        & .card-outline .card-title {
+            font-size: 1rem;
+        }
+
+        & .card-outline .card-body {
+            padding: 20px;
+        }
+
+        & .card-outline .card-footer {
+            padding: 18px 20px;
+        }
+
+        & .card-footer .btn {
+            flex: 1;
+            padding: 12px;
+        }
+    }
+}
+
+
+/* 807 GARAGE - Tambah dan Edit Pengguna */
+.app-content form:has(input[name="nama_lengkap"]):has(select[name="level"]):has(input[name="konfirmasi"]) {
+    max-width: 1320px;
+    margin-inline: auto;
+
+    & .card {
+        border: 1px solid var(--garage-border) !important;
+        border-radius: 22px;
+        overflow: hidden;
+        background: var(--garage-card);
+        box-shadow: var(--garage-shadow);
+    }
+    & .card-header {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: linear-gradient(115deg,#111318,#303744) !important;
+        padding: 21px 25px;
+        border: 0;
+    }
+    & .card-header::after {
+        content: "807";
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%) skew(-12deg);
+        line-height: 1;
+        font-family: inherit;
+        font-size: 86px;
+        font-weight: 800;
+        letter-spacing: -6px;
+        color: #ffffff0e;
+        z-index: -1;
+        pointer-events: none;
+    }
+    & .card-title {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: white !important;
+    }
+    & .card-title i {
+        display: grid;
+        place-items: center;
+        flex: 0 0 42px;
+        height: 42px;
+        margin: 0 !important;
+        background: #ffd43b20;
+        border: 1px solid #ffd43b38;
+        border-radius: 13px;
+        color: #ffd43b;
+        font-size: 20px;
+    }
+    & .bi-shield-lock {
+        background: #45e6ba1a;
+        color: #63eac5;
+        border-color: #45e6ba33;
+    }
+    & .card-body { padding: clamp(16px,2vw,28px); }
+    & .form-label { color: var(--garage-text); margin-bottom: 9px; }
+    & :is(.form-control,.form-select,.input-group) {
+        border: 1px solid var(--garage-border);
+        border-radius: 13px;
+        background-color: var(--garage-bg);
+        color: var(--garage-text);
+        box-shadow: none;
+    }
+    & :is(.form-control,.form-select) { min-height: 48px; }
+    & textarea.form-control { min-height: 138px; resize: vertical; }
+    & .input-group { flex-wrap: nowrap; }
+    & .input-group .form-control {
+        background-color: transparent;
+        border: 0;
+        box-shadow: none !important;
+        min-width: 0;
+    }
+    & .input-group-text {
+        border: 0;
+        background: transparent;
+        color: var(--garage-muted);
+        padding-inline: 16px 4px;
+    }
+    & :is(.form-control,.form-select):focus,
+    & .input-group:focus-within {
+        background-color: var(--garage-card);
+        border-color: #f5bb12;
+        box-shadow: 0 0 0 4px #ffd43b32;
+    }
+    & .input-group:focus-within i { color: #b77a00; }
+    & :is(input,select):disabled { opacity: .75; cursor: not-allowed; }
+    & hr { border-color: var(--garage-border); opacity: 1; margin-block: 22px; }
+    & .btn {
+        min-height: 47px;
+        border-radius: 13px;
+        font-weight: 700;
+    }
+    & button[type="submit"] {
+        background: var(--garage-yellow) !important;
+        color: #15171d !important;
+        border: 0;
+    }
+    & button[type="submit"]:hover { background: #ffc107 !important; }
+    & .btn-secondary {
+        background: var(--garage-bg) !important;
+        color: var(--garage-text) !important;
+        border: 1px solid var(--garage-border);
+    }
+    & .btn-secondary:hover { border-color: var(--garage-muted); }
+    @media (max-width: 575px) {
+        & .card-header { padding: 16px; }
+        & .card-title { font-size: .95rem; gap: 9px; }
+        & .card-header::after { display: none; }
+    }
+}

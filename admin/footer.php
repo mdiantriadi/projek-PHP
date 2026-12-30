@@ -1,12 +1,29 @@
 <footer class="app-footer">
-        <!--begin::To the end-->
-        <div class="float-end d-none d-sm-inline">Anything you want</div>
-        <!--end::To the end-->
-        <!--begin::Copyright-->
-        <strong>
-          Copyright &copy; 2014-2026&nbsp;
-          <a href="https://adminlte.io" class="text-decoration-none">AdminLTE.io</a>.
-        </strong>
+
+    <div class="float-end d-none d-sm-inline">
+
+        <span class="text-secondary">
+            <i class="bi bi-code-slash me-1"></i>
+            Version 1.0.0
+        </span>
+
+    </div>
+
+    <strong>
+
+        Copyright &copy; <?= date('Y'); ?>
+
+        <a href="index.php"
+           class="text-decoration-none text-primary">
+
+            807 GARAGE
+
+        </a>
+
+    </strong>
+
+    <span class="text-secondary">
         All rights reserved.
-        <!--end::Copyright-->
-      </footer>
+    </span>
+
+</footer>

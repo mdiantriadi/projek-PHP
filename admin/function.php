@@ -1,5 +1,5 @@
 <?php
-require "koneksi.php";
+require_once __DIR__ . "/koneksi.php";
 function tampilData($query){
     global $conn;
     $result = mysqli_query($conn,$query);

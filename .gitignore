@@ -1,0 +1,8 @@
+.env
+.env.*
+*client_secret*.json
+807-google.json
+/admin/uploads/
+*.log
+*.zip
+*.bundle

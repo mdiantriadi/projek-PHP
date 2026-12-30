@@ -1,0 +1,15 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Izinkan cetak nota melalui file yang sudah memiliki auth
+RewriteRule ^halaman/transaksi/cetak\.php$ - [L]
+
+# Blokir akses langsung file modul
+RewriteRule ^halaman/.*\.php$ - [F,L,NC]
+
+# Blokir akses langsung file internal
+RewriteRule ^(koneksi|function|auth|header|sidebar|footer|home|home_kasir|page)\.php$ - [F,L,NC]
+
+# Blokir eksekusi file PHP pada folder upload
+RewriteRule ^uploads/.*\.(php[0-9]*|phtml|phar)(/.*)?$ - [F,L,NC]

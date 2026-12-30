@@ -1,350 +1,283 @@
 <nav class="app-header navbar navbar-expand bg-body">
-        <!--begin::Container-->
-        <div class="container-fluid">
-          <!--begin::Start Navbar Links-->
-          <ul class="navbar-nav">
+
+    <div class="container-fluid">
+
+        <!-- Navbar Sebelah Kiri -->
+        <ul class="navbar-nav">
+
+            <!-- Tombol Sidebar -->
             <li class="nav-item">
-              <a
-                class="nav-link"
-                data-lte-toggle="sidebar"
-                href="#"
-                role="button"
-                aria-label="Toggle sidebar"
-              >
-                <i class="bi bi-list"></i>
-              </a>
+
+                <a class="nav-link"
+                   data-lte-toggle="sidebar"
+                   href="#"
+                   role="button"
+                   aria-label="Buka atau tutup sidebar">
+
+                    <i class="bi bi-list fs-4"></i>
+
+                </a>
+
             </li>
 
+            <!-- Nama Website -->
+            <li class="nav-item d-none d-md-flex align-items-center">
+
+                <a href="index.php"
+                   class="nav-link fw-bold fs-5">
+
+                    <span class="text-primary">807</span>
+                    GARAGE
+
+                </a>
+
+            </li>
+
+        </ul>
+
+        <!-- Navbar Sebelah Kanan -->
+        <ul class="navbar-nav ms-auto align-items-center">
+
+            <!-- Tanggal -->
+            <li class="nav-item d-none d-lg-block">
+
+                <span class="nav-link">
+
+                    <i class="bi bi-calendar3 me-1"></i>
+
+                    <span id="tanggal"></span>
+
+                </span>
+
+            </li>
+
+            <!-- Jam Digital -->
             <li class="nav-item d-none d-md-block">
-              <a href="./index.html" class="nav-link">
-                <i class="bi bi-grid-1x2 me-1" aria-hidden="true"></i>
-                Live preview
-              </a>
-            </li>
-            <li class="nav-item d-none d-md-block">
-              <a href="./docs/introduction.html" class="nav-link">
-                <i class="bi bi-book me-1" aria-hidden="true"></i>
-                Documentation
-              </a>
-            </li>
-          </ul>
-          <!--end::Start Navbar Links-->
 
-          <!--begin::Navbar Search-->
-          <form
-            class="navbar-search d-none d-xl-block ms-3"
-            role="search"
-            action="./pages/search-results.html"
-          >
-            <label for="navbar-search-input" class="visually-hidden">Search</label>
-            <div class="navbar-search-field">
-              <input
-                type="search"
-                id="navbar-search-input"
-                name="q"
-                class="form-control"
-                placeholder="Search…"
-                autocomplete="off"
-              />
-              <button class="navbar-search-submit" type="submit" aria-label="Submit search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </button>
-            </div>
-          </form>
-          <!--end::Navbar Search-->
+                <span class="nav-link">
 
-          <!--begin::End Navbar Links-->
-          <ul class="navbar-nav ms-auto">
-            <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item d-xl-none">
-              <a class="nav-link" href="./pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
-            <!--end::Search-->
-            <!--begin::Messages Dropdown Menu-->
-            <li class="nav-item dropdown">
-              <a
-                class="nav-link"
-                data-bs-toggle="dropdown"
-                href="#"
-                aria-label="Messages: 3 unread"
-              >
-                <i class="bi bi-chat-text"></i>
-                <span class="navbar-badge badge text-bg-danger">3</span>
-              </a>
-              <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                <a href="#" class="dropdown-item">
-                  <!--begin::Message-->
-                  <div class="d-flex">
-                    <div class="flex-shrink-0">
-                      <img
-                        src="./assets/img/user1-128x128.jpg"
-                        alt=""
-                        class="img-size-50 rounded-circle me-3"
-                      />
-                    </div>
-                    <div class="flex-grow-1">
-                      <p class="dropdown-item-title">
-                        Brad Diesel
-                        <span class="float-end fs-7 text-danger"
-                          ><i class="bi bi-star-fill"></i
-                        ></span>
-                      </p>
-                      <p class="fs-7">Call me whenever you can...</p>
-                      <p class="fs-7 text-secondary">
-                        <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
-                      </p>
-                    </div>
-                  </div>
-                  <!--end::Message-->
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <!--begin::Message-->
-                  <div class="d-flex">
-                    <div class="flex-shrink-0">
-                      <img
-                        src="./assets/img/user8-128x128.jpg"
-                        alt=""
-                        class="img-size-50 rounded-circle me-3"
-                      />
-                    </div>
-                    <div class="flex-grow-1">
-                      <p class="dropdown-item-title">
-                        John Pierce
-                        <span class="float-end fs-7 text-secondary">
-                          <i class="bi bi-star-fill"></i>
-                        </span>
-                      </p>
-                      <p class="fs-7">I got your message bro</p>
-                      <p class="fs-7 text-secondary">
-                        <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
-                      </p>
-                    </div>
-                  </div>
-                  <!--end::Message-->
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <!--begin::Message-->
-                  <div class="d-flex">
-                    <div class="flex-shrink-0">
-                      <img
-                        src="./assets/img/user3-128x128.jpg"
-                        alt=""
-                        class="img-size-50 rounded-circle me-3"
-                      />
-                    </div>
-                    <div class="flex-grow-1">
-                      <p class="dropdown-item-title">
-                        Nora Silvester
-                        <span class="float-end fs-7 text-warning">
-                          <i class="bi bi-star-fill"></i>
-                        </span>
-                      </p>
-                      <p class="fs-7">The subject goes here</p>
-                      <p class="fs-7 text-secondary">
-                        <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
-                      </p>
-                    </div>
-                  </div>
-                  <!--end::Message-->
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item dropdown-footer">See All Messages</a>
-              </div>
-            </li>
-            <!--end::Messages Dropdown Menu-->
+                    <i class="bi bi-clock me-1"></i>
 
-            <!--begin::Notifications Dropdown Menu-->
-            <li class="nav-item dropdown">
-              <a
-                class="nav-link"
-                data-bs-toggle="dropdown"
-                href="#"
-                aria-label="Notifications: 15 unread"
-              >
-                <i class="bi bi-bell-fill"></i>
-                <span class="navbar-badge badge text-bg-warning">15</span>
-              </a>
-              <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                <span class="dropdown-item dropdown-header">15 Notifications</span>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-envelope me-2"></i> 4 new messages
-                  <span class="float-end text-secondary fs-7">3 mins</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-people-fill me-2"></i> 8 friend requests
-                  <span class="float-end text-secondary fs-7">12 hours</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-file-earmark-fill me-2"></i> 3 new reports
-                  <span class="float-end text-secondary fs-7">2 days</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item dropdown-footer"> See All Notifications </a>
-              </div>
-            </li>
-            <!--end::Notifications Dropdown Menu-->
+                    <span id="jam"></span>
 
-            <!--begin::Language Menu-->
-            <!-- Markup only: swapping the locale is the application's job. The docs
-           Recipes page shows how to wire this to a real locale switch. -->
-            <li class="nav-item dropdown">
-              <a
-                class="nav-link"
-                href="#"
-                id="language-menu"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-                aria-label="Change language, current language English"
-              >
-                <i class="bi bi-translate" aria-hidden="true"></i>
-              </a>
-              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="language-menu">
-                <li>
-                  <a class="dropdown-item active" href="#" hreflang="en" aria-current="true">
-                    English
-                    <i class="bi bi-check-lg ms-2" aria-hidden="true"></i>
-                  </a>
-                </li>
-                <li><a class="dropdown-item" href="#" hreflang="es">Español</a></li>
-                <li><a class="dropdown-item" href="#" hreflang="fr">Français</a></li>
-                <li><a class="dropdown-item" href="#" hreflang="de">Deutsch</a></li>
-                <li><a class="dropdown-item" href="#" hreflang="ar">العربية</a></li>
-              </ul>
-            </li>
-            <!--end::Language Menu-->
+                </span>
 
-            <!--begin::Fullscreen Toggle-->
+            </li>
+
+            <!-- Dark Mode -->
             <li class="nav-item">
-              <a
-                class="nav-link"
-                href="#"
-                data-lte-toggle="fullscreen"
-                aria-label="Toggle fullscreen"
-              >
-                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
-                <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none"></i>
-              </a>
-            </li>
-            <!--end::Fullscreen Toggle-->
 
-            <!--begin::Color Mode Toggle (#6010)-->
+                <button type="button"
+                        class="nav-link"
+                        id="toggleTheme"
+                        title="Ganti Tema">
+
+                    <i class="bi bi-moon-stars fs-5"
+                       id="themeIcon"></i>
+
+                </button>
+
+            </li>
+
+            <!-- Fullscreen -->
+            <li class="nav-item">
+
+                <a class="nav-link"
+                   href="#"
+                   data-lte-toggle="fullscreen"
+                   role="button"
+                   title="Layar Penuh">
+
+                    <i data-lte-icon="maximize"
+                       class="bi bi-arrows-fullscreen fs-5"></i>
+
+                    <i data-lte-icon="minimize"
+                       class="bi bi-fullscreen-exit d-none fs-5"></i>
+
+                </a>
+
+            </li>
+
+            <!-- Profil Admin -->
             <li class="nav-item dropdown">
-              <a
-                class="nav-link"
-                href="#"
-                id="bd-theme"
-                aria-label="Toggle color scheme"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                <i class="bi bi-sun-fill" data-lte-theme-icon="light"></i>
-                <i class="bi bi-moon-fill d-none" data-lte-theme-icon="dark"></i>
-                <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto"></i>
-              </a>
-              <ul
-                class="dropdown-menu dropdown-menu-end"
-                aria-labelledby="bd-theme"
-                style="--bs-dropdown-min-width: 8rem"
-              >
-                <li>
-                  <button
-                    type="button"
-                    class="dropdown-item d-flex align-items-center"
-                    data-bs-theme-value="light"
-                    aria-pressed="false"
-                  >
-                    <i class="bi bi-sun-fill me-2"></i>
-                    Light
-                    <i class="bi bi-check-lg ms-auto d-none"></i>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    class="dropdown-item d-flex align-items-center"
-                    data-bs-theme-value="dark"
-                    aria-pressed="false"
-                  >
-                    <i class="bi bi-moon-fill me-2"></i>
-                    Dark
-                    <i class="bi bi-check-lg ms-auto d-none"></i>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    class="dropdown-item d-flex align-items-center active"
-                    data-bs-theme-value="auto"
-                    aria-pressed="true"
-                  >
-                    <i class="bi bi-circle-half me-2"></i>
-                    Auto
-                    <i class="bi bi-check-lg ms-auto d-none"></i>
-                  </button>
-                </li>
-              </ul>
-            </li>
-            <!--end::Color Mode Toggle-->
 
-            <!--begin::User Menu Dropdown-->
-            <li class="nav-item dropdown user-menu">
-              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                <img
-                  src="./assets/img/user2-160x160.jpg"
-                  class="user-image rounded-circle shadow"
-                  alt="Alexander Pierce"
-                />
-                <span class="d-none d-xl-inline">Alexander Pierce</span>
-              </a>
-              <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                <!--begin::User Image-->
-                <li class="user-header text-bg-primary">
-                  <img
-                    src="./assets/img/user2-160x160.jpg"
-                    class="rounded-circle shadow"
-                    alt="Alexander Pierce"
-                  />
-                  <p>
-                    Alexander Pierce - Web Developer
-                    <small>Member since Nov. 2023</small>
-                  </p>
-                </li>
-                <!--end::User Image-->
-                <!--begin::Menu Body-->
-                <li class="user-body">
-                  <!--begin::Row-->
-                  <div class="row">
-                    <div class="col-4 text-center">
-                      <a href="#">Followers</a>
-                    </div>
-                    <div class="col-4 text-center">
-                      <a href="#">Sales</a>
-                    </div>
-                    <div class="col-4 text-center">
-                      <a href="#">Friends</a>
-                    </div>
-                  </div>
-                  <!--end::Row-->
-                </li>
-                <!--end::Menu Body-->
-                <!--begin::Menu Footer-->
-                <li class="user-footer">
-                  <a href="#" class="btn btn-outline-secondary">Profile</a>
-                  <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
-                </li>
-                <!--end::Menu Footer-->
-              </ul>
+                <a href="#"
+                   class="nav-link dropdown-toggle d-flex align-items-center"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">
+
+                    <i class="bi bi-person-circle fs-3 text-primary me-2"></i>
+
+                    <span class="d-none d-md-inline fw-semibold">
+                       <?= htmlspecialchars($_SESSION['nama_lengkap']); ?>
+                    </span>
+
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0"
+                    style="min-width: 230px;">
+
+                    <li class="text-center p-3">
+
+                        <i class="bi bi-person-circle display-4 text-primary"></i>
+
+                        <h6 class="mt-2 mb-1 fw-bold">
+                           <?= htmlspecialchars($_SESSION['nama_lengkap']); ?>
+                        </h6>
+
+                      <small class="text-muted">
+
+    <?= htmlspecialchars($_SESSION['level']); ?>
+
+    | 807 Garage
+
+</small>
+
+                    </li>
+
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+                    <li>
+
+                        <a class="dropdown-item"
+                           href="index.php">
+
+                            <i class="bi bi-speedometer2 me-2"></i>
+                            Dashboard
+
+                        </a>
+
+                    </li>
+
+                  <?php if ($_SESSION['level'] === 'Admin') { ?>
+
+    <li>
+
+        <a class="dropdown-item"
+           href="index.php?page=halaman/user/tampil">
+
+            <i class="bi bi-people me-2"></i>
+            Data Pengguna
+
+        </a>
+
+    </li>
+
+<?php } ?>
+
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+                    <li>
+
+                        <form action="logout.php"
+      method="POST"
+      onsubmit="return confirm('Yakin ingin keluar dari aplikasi?')">
+
+    <input type="hidden"
+           name="token"
+           value="<?= htmlspecialchars($_SESSION['csrf_token']); ?>">
+
+    <button type="submit"
+            class="dropdown-item text-danger">
+
+        <i class="bi bi-box-arrow-right me-2"></i>
+        Logout
+
+    </button>
+
+</form>
+
+                    </li>
+
+                </ul>
+
             </li>
-            <!--end::User Menu Dropdown-->
-          </ul>
-          <!--end::End Navbar Links-->
-        </div>
-        <!--end::Container-->
-      </nav>
+
+        </ul>
+
+    </div>
+
+</nav>
+
+<!-- JavaScript Tanggal dan Jam -->
+<script>
+    function updateWaktu() {
+
+        const sekarang = new Date();
+
+        const tanggal = sekarang.toLocaleDateString('id-ID', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+
+        const jam = sekarang.toLocaleTimeString('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        });
+
+        document.getElementById('tanggal').textContent = tanggal;
+        document.getElementById('jam').textContent = jam;
+
+    }
+
+    updateWaktu();
+
+    setInterval(updateWaktu, 1000);
+</script>
+
+<!-- JavaScript Dark Mode -->
+<script>
+    const tombolTema = document.getElementById('toggleTheme');
+    const ikonTema = document.getElementById('themeIcon');
+
+    function ubahTema(tema) {
+
+        document.documentElement.setAttribute(
+            'data-bs-theme',
+            tema
+        );
+
+        if (tema === 'dark') {
+
+            ikonTema.className = 'bi bi-sun-fill fs-5 text-warning';
+
+        } else {
+
+            ikonTema.className = 'bi bi-moon-stars fs-5';
+
+        }
+
+        localStorage.setItem('tema807garage', tema);
+
+    }
+
+    const temaTersimpan =
+        localStorage.getItem('tema807garage') || 'light';
+
+    ubahTema(temaTersimpan);
+
+    tombolTema.addEventListener('click', function () {
+
+        const temaSekarang =
+            document.documentElement.getAttribute('data-bs-theme');
+
+        if (temaSekarang === 'dark') {
+
+            ubahTema('light');
+
+        } else {
+
+            ubahTema('dark');
+
+        }
+
+    });
+</script>

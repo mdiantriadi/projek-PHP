@@ -1,0 +1,1318 @@
+/* =====================================
+   807 GARAGE - LOGIN PAGE
+===================================== */
+
+:root {
+    --yellow: #ffd43b;
+    --black: #111318;
+    --text: #191d29;
+    --muted: #737b8c;
+    --border: #e5e8f0;
+    --background: #f3f5f9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+::selection {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+/* =====================================
+   LOGIN CONTAINER
+===================================== */
+
+.login-container {
+    width: 100%;
+    max-width: 1100px;
+
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+
+    background: #ffffff;
+    border-radius: 30px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 65px rgba(21, 30, 50, 0.1);
+
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   BANNER SEBELAH KIRI
+===================================== */
+
+.login-visual {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-width: 0;
+
+    background: linear-gradient(145deg, #101217 0%, #191d26 55%, #242a36 100%);
+
+    padding: 40px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* =====================================
+   LOGO
+===================================== */
+
+.brand {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand i {
+    font-size: 30px;
+    color: var(--yellow);
+}
+
+.brand span {
+    color: var(--yellow);
+}
+
+/* =====================================
+   DEKORASI LINGKARAN
+===================================== */
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.circle-one {
+    width: 430px;
+    height: 430px;
+
+    top: 45%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 212, 59, 0.22),
+        rgba(255, 212, 59, 0.035) 60%,
+        transparent 72%
+    );
+
+    z-index: 0;
+}
+
+.circle-two {
+    width: 350px;
+    height: 350px;
+
+    top: 45%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    z-index: 0;
+}
+
+.circle-three {
+    width: 290px;
+    height: 290px;
+
+    top: 45%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px dashed rgba(255, 255, 255, 0.09);
+
+    z-index: 0;
+}
+
+/* =====================================
+   WATERMARK 807
+===================================== */
+
+.watermark {
+    position: absolute;
+
+    top: 45%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) skew(-10deg);
+
+    font-size: clamp(160px, 20vw, 260px);
+    font-weight: 800;
+    letter-spacing: -18px;
+
+    color: rgba(255, 255, 255, 0.05);
+
+    line-height: 1;
+
+    z-index: 1;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+/* =====================================
+   GAMBAR SEPATU
+===================================== */
+
+.shoe-container {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 280px;
+
+    margin: 20px 0;
+}
+
+.shoe-container img {
+    display: block;
+
+    width: 95%;
+    max-width: 430px;
+
+    height: auto;
+    max-height: 300px;
+
+    object-fit: contain;
+
+    filter: drop-shadow(0 28px 25px rgba(0, 0, 0, 0.45));
+
+    animation: floatingShoe 5s ease-in-out infinite;
+}
+
+/* Animasi sepatu */
+
+@keyframes floatingShoe {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-15deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(-11deg);
+    }
+}
+
+/* Label Sneaker Store */
+
+.shoe-label {
+    position: absolute;
+
+    right: 0;
+    top: 8px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 10px 15px;
+
+    color: var(--yellow);
+
+    background: rgba(255, 212, 59, 0.09);
+    border: 1px solid rgba(255, 212, 59, 0.2);
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    backdrop-filter: blur(12px);
+}
+
+/* =====================================
+   SLOGAN
+===================================== */
+
+.visual-content {
+    position: relative;
+    z-index: 4;
+}
+
+.visual-content h1 {
+    color: #ffffff;
+
+    font-size: clamp(32px, 3vw, 40px);
+    font-weight: 800;
+
+    line-height: 1.2;
+    letter-spacing: -1.7px;
+
+    margin-bottom: 12px;
+}
+
+.visual-content h1 span {
+    color: var(--yellow);
+}
+
+.visual-content p {
+    color: #b2b8c6;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    max-width: 390px;
+}
+
+.visual-line {
+    width: 45px;
+    height: 5px;
+
+    border-radius: 20px;
+
+    background: var(--yellow);
+
+    margin-bottom: 18px;
+}
+
+/* =====================================
+   FORM SEBELAH KANAN
+===================================== */
+
+.login-form-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: #ffffff;
+
+    padding: 45px 60px;
+
+    min-width: 0;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 390px;
+
+    margin: auto;
+}
+
+/* Logo Mobile */
+
+.mobile-brand {
+    display: none;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+
+    margin-bottom: 35px;
+}
+
+.mobile-brand i,
+.mobile-brand span {
+    color: #d99a00;
+}
+
+/* =====================================
+   ICON LOGIN
+===================================== */
+
+.login-icon {
+    width: 55px;
+    height: 55px;
+
+    background: #fff3c4;
+    color: #a86e00;
+
+    border-radius: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 26px;
+
+    margin-bottom: 22px;
+}
+
+/* =====================================
+   JUDUL LOGIN
+===================================== */
+
+.login-heading {
+    margin-bottom: 26px;
+}
+
+.login-heading h2 {
+    font-size: 31px;
+    font-weight: 800;
+
+    letter-spacing: -1.3px;
+    line-height: 1.3;
+
+    margin-bottom: 10px;
+
+    color: var(--text);
+}
+
+.login-heading p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+/* =====================================
+   FORM INPUT
+===================================== */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: var(--text);
+
+    margin-bottom: 9px;
+}
+
+.input-wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper > i {
+    position: absolute;
+
+    left: 17px;
+
+    color: #8991a3;
+    font-size: 18px;
+
+    pointer-events: none;
+
+    transition: color 0.2s ease;
+}
+
+.input-wrapper input {
+    width: 100%;
+    min-width: 0;
+
+    height: 52px;
+
+    padding: 0 48px;
+
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+
+    background: #f8f9fc;
+
+    outline: none;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--text);
+
+    transition: all 0.25s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #949bad;
+    font-weight: 400;
+}
+
+.input-wrapper input:focus {
+    background: #ffffff;
+    border-color: var(--yellow);
+
+    box-shadow: 0 0 0 4px rgba(255, 212, 59, 0.16);
+}
+
+.input-wrapper:focus-within > i {
+    color: #ae7900;
+}
+
+/* =====================================
+   TOMBOL TAMPILKAN PASSWORD
+===================================== */
+
+.toggle-password {
+    position: absolute;
+
+    right: 9px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 11px;
+
+    background: transparent;
+
+    color: #8991a3;
+
+    font-size: 19px;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.toggle-password:hover {
+    background: #eceef4;
+    color: var(--black);
+}
+
+/* =====================================
+   TOMBOL MASUK
+===================================== */
+
+.btn-login {
+    width: 100%;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: var(--yellow);
+    color: var(--black);
+
+    border: none;
+    border-radius: 14px;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    margin-top: 25px;
+
+    transition: all 0.25s ease;
+}
+
+.btn-login i {
+    font-size: 19px;
+    transition: transform 0.25s ease;
+}
+
+.btn-login:hover {
+    background: #ffcb16;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 25px rgba(255, 212, 59, 0.35);
+}
+
+.btn-login:hover i {
+    transform: translateX(5px);
+}
+
+.btn-login:active {
+    transform: scale(0.98);
+}
+
+.btn-login:disabled {
+    opacity: 0.75;
+    cursor: wait;
+    transform: none;
+}
+
+button:focus-visible {
+    outline: 3px solid #b78000;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   PESAN ERROR
+===================================== */
+
+.login-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    background: #fff0f3;
+    color: #b91c40;
+
+    border: 1px solid #ffd6df;
+
+    padding: 13px 15px;
+
+    border-radius: 14px;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+
+    animation: shake 0.35s ease;
+}
+
+.login-alert i {
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* =====================================
+   INFORMASI AKSES
+===================================== */
+
+.access-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 20px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.access-info i {
+    font-size: 15px;
+    color: #087f59;
+}
+
+/* =====================================
+   FOOTER LOGIN
+===================================== */
+
+.login-footer {
+    margin-top: 28px;
+    padding-top: 18px;
+
+    border-top: 1px solid #edf0f5;
+
+    text-align: center;
+
+    font-size: 12px;
+    color: var(--muted);
+
+    line-height: 1.8;
+}
+
+.login-footer strong {
+    font-weight: 800;
+    color: var(--text);
+}
+
+/* =====================================
+   LOADING
+===================================== */
+
+.spinner {
+    width: 20px;
+    height: 20px;
+
+    border: 2px solid rgba(0, 0, 0, 0.18);
+    border-top-color: #111318;
+
+    border-radius: 50%;
+
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 1050px) {
+    .login-visual {
+        padding: 32px;
+    }
+
+    .login-form-section {
+        padding: 35px;
+    }
+
+    .shoe-container {
+        min-height: 240px;
+    }
+
+    .shoe-container img {
+        max-height: 260px;
+    }
+
+    .visual-content h1 {
+        font-size: 32px;
+    }
+
+    .login-heading h2 {
+        font-size: 28px;
+    }
+
+    .circle-two {
+        width: 300px;
+        height: 300px;
+    }
+
+    .circle-three {
+        width: 240px;
+        height: 240px;
+    }
+}
+
+/* =====================================
+   OPTIMASI LAYAR LAPTOP
+===================================== */
+
+@media (min-width: 769px) and (max-height: 850px) {
+    body {
+        padding: 18px;
+    }
+
+    .login-container {
+        max-width: 1050px;
+        border-radius: 26px;
+    }
+
+    .login-visual {
+        padding: 30px 38px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .brand i {
+        font-size: 27px;
+    }
+
+    .shoe-container {
+        min-height: 220px;
+        margin: 12px 0;
+    }
+
+    .shoe-container img {
+        max-width: 370px;
+        max-height: 245px;
+    }
+
+    .circle-one {
+        width: 350px;
+        height: 350px;
+    }
+
+    .circle-two {
+        width: 290px;
+        height: 290px;
+    }
+
+    .circle-three {
+        width: 240px;
+        height: 240px;
+    }
+
+    .watermark {
+        font-size: 210px;
+    }
+
+    .visual-content h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .visual-content p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .visual-line {
+        margin-bottom: 15px;
+    }
+
+    .login-form-section {
+        padding: 30px 48px;
+    }
+
+    .login-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 23px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+    }
+
+    .login-heading {
+        margin-bottom: 20px;
+    }
+
+    .login-heading h2 {
+        font-size: 27px;
+        margin-bottom: 8px;
+    }
+
+    .login-heading p {
+        font-size: 13px;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group label {
+        margin-bottom: 7px;
+    }
+
+    .input-wrapper input {
+        height: 48px;
+        border-radius: 12px;
+    }
+
+    .btn-login {
+        height: 48px;
+        margin-top: 20px;
+        border-radius: 12px;
+    }
+
+    .access-info {
+        margin-top: 16px;
+        font-size: 11px;
+    }
+
+    .login-footer {
+        margin-top: 20px;
+        padding-top: 15px;
+        font-size: 11px;
+    }
+}
+
+/* =====================================
+   LAPTOP DENGAN LAYAR PENDEK
+===================================== */
+
+@media (min-width: 769px) and (max-height: 650px) {
+    body {
+        padding: 12px;
+    }
+
+    .login-container {
+        max-width: 980px;
+        border-radius: 24px;
+    }
+
+    .login-visual {
+        padding: 24px 32px;
+    }
+
+    .shoe-container {
+        min-height: 180px;
+        margin: 8px 0;
+    }
+
+    .shoe-container img {
+        max-height: 200px;
+        max-width: 320px;
+    }
+
+    .shoe-label {
+        font-size: 9px;
+        padding: 8px 12px;
+    }
+
+    .visual-content h1 {
+        font-size: 28px;
+    }
+
+    .login-form-section {
+        padding: 22px 40px;
+    }
+
+    .login-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .login-heading {
+        margin-bottom: 16px;
+    }
+
+    .login-heading h2 {
+        font-size: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 13px;
+    }
+
+    .input-wrapper input {
+        height: 44px;
+    }
+
+    .btn-login {
+        height: 45px;
+        margin-top: 15px;
+    }
+
+    .login-footer {
+        margin-top: 15px;
+        padding-top: 10px;
+    }
+
+    .access-info {
+        margin-top: 12px;
+    }
+}
+
+/* =====================================
+   LAYAR DENGAN TINGGI DI BAWAH 550PX
+===================================== */
+
+@media (min-width: 769px) and (max-height: 550px) {
+    body {
+        padding: 10px;
+    }
+
+    .login-container {
+        max-width: 920px;
+    }
+
+    .login-form-section {
+        padding: 18px 35px;
+    }
+
+    .login-visual {
+        padding: 20px 28px;
+    }
+
+    .login-icon {
+        display: none;
+    }
+
+    .login-heading {
+        margin-bottom: 14px;
+    }
+
+    .login-heading h2 {
+        font-size: 24px;
+        margin-bottom: 6px;
+    }
+
+    .login-heading p {
+        font-size: 12px;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    .form-group label {
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .input-wrapper input {
+        height: 42px;
+    }
+
+    .shoe-container {
+        min-height: 150px;
+    }
+
+    .shoe-container img {
+        max-height: 170px;
+    }
+
+    .visual-content h1 {
+        font-size: 25px;
+    }
+
+    .visual-line {
+        margin-bottom: 10px;
+    }
+
+    .login-footer {
+        margin-top: 12px;
+        padding-top: 8px;
+    }
+}
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+    body {
+        padding: 18px;
+    }
+
+    .login-container {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        border-radius: 25px;
+    }
+
+    .login-visual {
+        display: none;
+    }
+
+    .login-form-section {
+        padding: 35px 28px;
+    }
+
+    .mobile-brand {
+        display: flex;
+    }
+
+    .login-heading h2 {
+        font-size: 27px;
+    }
+
+    .login-heading p {
+        font-size: 13px;
+    }
+
+    .login-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        border-radius: 16px;
+    }
+
+    .input-wrapper input {
+        font-size: 16px;
+    }
+
+    .login-footer {
+        margin-top: 25px;
+    }
+}
+
+@media (max-width: 380px) {
+    body {
+        padding: 12px;
+    }
+
+    .login-form-section {
+        padding: 28px 20px;
+    }
+
+    .login-heading h2 {
+        font-size: 24px;
+    }
+}
+
+/* =====================================
+   AKSESIBILITAS
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Navigasi akun pembeli */
+.access-info a {
+    color: #191d29;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.login-heading,
+.access-info {
+    overflow-wrap: anywhere;
+}
+.login-alert.success {
+    background: #dcfce7;
+    color: #166534;
+}
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #596275;
+}
+
+/* =========================================
+   LOGIN MENGGUNAKAN GOOGLE
+========================================= */
+
+.google-form {
+    width: 100%;
+    margin-top: 18px;
+}
+
+/* =========================================
+   TOMBOL GOOGLE
+========================================= */
+
+.google-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 14px 20px;
+
+    background: #ffffff;
+    color: #202124;
+
+    border: 1.5px solid #dce1eb;
+    border-radius: 16px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+/* =========================================
+   ICON GOOGLE
+========================================= */
+
+.google-form button i {
+    font-size: 21px;
+    color: #4285f4;
+}
+
+/* =========================================
+   EFEK HOVER
+========================================= */
+
+.google-form button:hover {
+    background: #f5f7fb;
+
+    border-color: #b8c1d1;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================================
+   EFEK KETIKA TOMBOL DIKLIK
+========================================= */
+
+.google-form button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   EFEK FOKUS KEYBOARD
+========================================= */
+
+.google-form button:focus-visible {
+    outline: 3px solid rgba(66, 133, 244, 0.25);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+/* ==========================================
+   RESPONSIVE GOOGLE LOGIN
+========================================== */
+
+@media (max-width: 576px) {
+    .google-form button {
+        min-height: 48px;
+
+        padding: 12px 16px;
+
+        font-size: 14px;
+        border-radius: 13px;
+    }
+
+    .google-form button i {
+        font-size: 19px;
+    }
+}
+
+/* ==========================================
+   TOMBOL PESANAN SAYA
+========================================== */
+
+.btn-pesanan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 15px 20px;
+
+    margin-top: 20px;
+    margin-bottom: 12px;
+
+    background: #171b26;
+    color: #ffffff;
+
+    border: 1px solid #171b26;
+    border-radius: 14px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+/* Ikon Pesanan */
+
+.btn-pesanan i {
+    font-size: 18px;
+    color: #ffd43b;
+}
+
+/* Efek Hover */
+
+.btn-pesanan:hover {
+    background: #292f3d;
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(17, 19, 24, 0.15);
+}
+
+/* Efek Ketika Ditekan */
+
+.btn-pesanan:active {
+    transform: scale(0.98);
+}
+
+/* Pintasan pembeli */
+.pintasan807 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+.pintasan807 a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-radius: 13px;
+    padding: 15px 12px;
+    background: #f4f6fa;
+    color: #151921;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.pintasan807 i {
+    font-size: 18px;
+}
+.pintasan807 a:first-child,
+.pintasan807 a:hover {
+    background: #171b26;
+    color: white;
+}
+.pintasan807 a:first-child i,
+.pintasan807 a:hover i {
+    color: #ffd43b;
+}
+@media (max-width: 400px) {
+    .pintasan807 a {
+        padding: 11px 6px;
+        gap: 5px;
+        font-size: 11px;
+    }
+}

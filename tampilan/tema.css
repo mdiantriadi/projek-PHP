@@ -1,0 +1,485 @@
+/* Identitas bersama halaman pelanggan dan pengelolaan toko */
+:root {
+    --tinta: #141821;
+    --emas: #ffd43b;
+    --garis: #e4e8ef;
+    --abu: #58647a;
+}
+@media screen {
+    body {
+        background: #f4f6fa;
+        color: var(--tinta);
+        font:
+            14px/1.55 'Plus Jakarta Sans',
+            'Segoe UI',
+            sans-serif;
+    }
+    body main {
+        width: min(1120px, 92%);
+        margin: auto;
+        padding: 36px 0 64px;
+    }
+    .kepala807 {
+        background: #111318;
+        color: white;
+    }
+    .kepala807 nav {
+        width: min(1120px, 92%);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 76px;
+        margin: auto;
+    }
+    .kepala807 nav a {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #d5dae4;
+        white-space: nowrap;
+        font-size: 13px;
+        font-weight: 650;
+        padding: 11px 12px;
+        border-radius: 10px;
+    }
+    .kepala807 nav .merek807 {
+        color: white;
+        padding: 0;
+        letter-spacing: -1px;
+        font-size: 22px;
+        font-weight: 800;
+        gap: 4px;
+    }
+    .merek807 i,
+    .merek807 b {
+        color: var(--emas);
+        font-style: normal;
+        background: none;
+        padding: 0;
+        margin: 0;
+    }
+    .merek807 i {
+        margin-right: 7px;
+        font-size: 23px;
+    }
+    .kepala807 nav div {
+        display: flex;
+        gap: 4px;
+        overflow: auto;
+    }
+    .kepala807 nav div a:hover,
+    .kepala807 nav a[aria-current] {
+        color: var(--emas);
+        background: #302c20;
+    }
+    main > small {
+        color: var(--abu);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+    main h1 {
+        font-weight: 800;
+        font-size: clamp(28px, 4vw, 36px);
+        letter-spacing: -1.4px;
+        margin: 6px 0 24px;
+    }
+    main section,
+    main .tabs {
+        border-radius: 18px;
+        border: 1px solid var(--garis);
+        box-shadow: 0 5px 22px #131f3707;
+    }
+    main section.gelap,
+    main section.total {
+        background: radial-gradient(circle at 85% 5%, #3b414e, transparent 48%), #151923;
+        color: white;
+        border: none;
+    }
+    .gelap small {
+        color: var(--emas);
+    }
+    .gelap.baris strong {
+        color: var(--emas);
+        font-size: clamp(21px, 3vw, 29px);
+        font-weight: 800;
+    }
+    .gelap.baris {
+        gap: 24px;
+        justify-content: space-around;
+    }
+    main .tabs {
+        background: white;
+        padding: 7px;
+        gap: 5px;
+        overflow: auto;
+        flex-wrap: nowrap;
+        margin-bottom: 22px;
+    }
+    main .tabs a {
+        font-size: 13px;
+        white-space: nowrap;
+        text-align: center;
+        flex: 1;
+        border-radius: 11px;
+    }
+    main .tabs a.aktif {
+        background: var(--tinta);
+        color: var(--emas);
+    }
+    input,
+    button,
+    textarea,
+    select {
+        font-family: inherit;
+        min-width: 0;
+    }
+    input:focus-visible,
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+        outline: 3px solid #ebbb1a;
+        outline-offset: 2px;
+    }
+    main button,
+    main .btn {
+        font-size: 14px;
+        font-weight: 750;
+    }
+    main .btn:hover,
+    main button:hover {
+        filter: brightness(0.95);
+    }
+    main details summary {
+        cursor: pointer;
+    }
+    .metrik807 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+    .metrik807 > div {
+        background: white;
+        border: 1px solid var(--garis);
+        padding: 20px;
+        border-radius: 18px;
+        font-weight: 650;
+        color: var(--abu);
+    }
+    .metrik807 strong {
+        display: block;
+        font-size: 28px;
+        color: var(--tinta);
+    }
+    .metrik807 i {
+        float: right;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: #edf2ff;
+        color: #2951c9;
+        font-size: 20px;
+    }
+    .metrik807 > div:first-child {
+        background: var(--tinta);
+        color: white;
+    }
+    .metrik807 > div:first-child strong {
+        color: var(--emas);
+    }
+    .metrik807 > div:first-child i {
+        background: #393323;
+        color: var(--emas);
+    }
+    .metrik807 > div:nth-child(2) i {
+        background: #def7ed;
+        color: #097453;
+    }
+    .pencarian {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1fr 165px 105px auto;
+        gap: 12px;
+    }
+    .pencarian > * {
+        margin: 0;
+    }
+    .baris807 {
+        display: grid;
+        grid-template-columns: 1.2fr 1.2fr 0.65fr 1fr;
+        gap: 16px;
+        align-items: center;
+        border-top: 1px solid var(--garis);
+        padding: 18px 12px;
+        overflow-wrap: anywhere;
+    }
+    .baris807 span {
+        background: none;
+        padding: 0;
+        color: inherit;
+    }
+    .baris807 .label807 {
+        display: inline-block;
+        background: #f2f3f7;
+        color: #58647a;
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+    .baris807 .aktif807 {
+        background: #dcf8ec;
+        color: #076546;
+    }
+    .baris807 details {
+        margin: 0;
+    }
+    .baris807 summary {
+        background: #f2f4f9;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+    .judul807 {
+        background: #f6f7fa;
+        color: var(--abu);
+        font-size: 12px;
+        padding-block: 12px;
+    }
+    .orang807 {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+    .orang807 span,
+    .avatar807 {
+        display: grid;
+        place-items: center;
+        background: #fff1bb;
+        color: #614600;
+        font-weight: 800;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        flex: none;
+    }
+    .orang807 p {
+        margin: 0;
+        font-size: 12px;
+    }
+    .profil807 {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 24px;
+    }
+    .profil807 > form:first-child {
+        border-right: 1px solid var(--garis);
+        padding-right: 24px;
+    }
+    .avatar807 {
+        width: 84px;
+        height: 84px;
+        font-size: 32px;
+        object-fit: cover;
+        margin: 0 auto 16px;
+    }
+    .alur807 {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        gap: 5px;
+        margin: 14px 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--abu);
+    }
+    .alur807 li {
+        flex: 1;
+        border-top: 4px solid var(--garis);
+        padding-top: 7px;
+    }
+    .alur807 .lewat {
+        border-color: #108966;
+        color: #087157;
+    }
+    .alur807 .kini {
+        border-color: #ffcb1c;
+        color: #775600;
+    }
+    .pilih807 {
+        display: flex;
+        gap: 12px;
+        margin: 18px 0;
+    }
+    .pilih807 > * {
+        margin: 0;
+    }
+    .pilih807 select {
+        width: 35%;
+    }
+    .pesanan807 [data-pesanan] {
+        padding: 20px 24px;
+    }
+    .pesanan807 [data-pesanan] p {
+        font-size: 16px;
+        color: var(--tinta);
+        font-weight: 700;
+    }
+    .status807 {
+        font-size: 12px;
+        display: inline-block;
+    }
+    .selesai807 {
+        background: #dcf8ec;
+        color: #076546;
+    }
+    .batal807 {
+        background: #ffe7eb;
+        color: #a32737;
+    }
+    .checkout807 .total b {
+        color: var(--emas);
+    }
+    .checkout807 .total {
+        position: sticky;
+        top: 18px;
+    }
+    .checkout807 .konfirmasi {
+        max-width: 600px;
+    }
+    .konfirmasi .berhasil807 {
+        display: block;
+        color: #087157;
+        font-size: 44px;
+    }
+    .checkout807 .konfirmasi h1 {
+        font-size: 28px;
+    }
+    .checkout807 form > div,
+    .checkout807 aside {
+        min-width: 0;
+    }
+    .checkout807 h2 i {
+        font-style: normal;
+    }
+    .checkout807 h2 {
+        letter-spacing: -0.4px;
+    }
+    .checkout807 label {
+        font-size: 13px;
+    }
+    .checkout807 .voucher807 {
+        background: #fff9e4;
+        border: 1px dashed #d7b240;
+    }
+    .checkout807 .voucher807 input {
+        background: white;
+    }
+    .detail807 main {
+        max-width: 820px;
+    }
+    .detail807 input[type='file'] {
+        padding: 22px 12px;
+        border: 1px dashed #98a5ba;
+        text-align: center;
+    }
+    .detail807 button[type='button'] {
+        background: #edf0f7;
+    }
+    .riwayat807 .bar {
+        gap: 12px;
+    }
+    .riwayat807 article img {
+        border: 1px solid var(--garis);
+    }
+    .riwayat807 .harga {
+        font-weight: 800;
+    }
+    @media (max-width: 880px) {
+        .kepala807 nav {
+            display: block;
+            padding: 16px 0;
+        }
+        .kepala807 nav div {
+            margin-top: 10px;
+        }
+        main .tabs {
+            display: flex;
+        }
+        .pencarian {
+            grid-template-columns: 1fr 1fr;
+        }
+        .pencarian input[type='search'] {
+            grid-column: 1/-1;
+        }
+        .baris807 {
+            grid-template-columns: 1fr 1fr;
+            padding-inline: 0;
+        }
+        .judul807 {
+            display: none;
+        }
+        .metrik807 i {
+            float: none;
+            margin-bottom: 8px;
+        }
+        .profil807 {
+            grid-template-columns: 1fr;
+        }
+        .profil807 > form:first-child {
+            border-right: none;
+            padding-right: 0;
+        }
+    }
+    @media (max-width: 560px) {
+        .metrik807 {
+            gap: 6px;
+        }
+        .metrik807 > div {
+            font-size: 11px;
+            padding: 12px 7px;
+        }
+        .metrik807 strong {
+            font-size: 22px;
+        }
+        .metrik807 i {
+            width: 30px;
+            height: 30px;
+            font-size: 15px;
+        }
+        .direktori {
+            padding: 14px;
+        }
+        .baris807 {
+            font-size: 12px;
+            gap: 12px;
+        }
+        .orang807 span {
+            display: none;
+        }
+        .alur807 {
+            font-size: 10px;
+        }
+        .pilih807 {
+            flex-direction: column;
+        }
+        .pilih807 select {
+            width: 100%;
+        }
+        .gelap.baris {
+            justify-content: flex-start;
+        }
+        .kepala807 nav div a {
+            font-size: 12px;
+            padding: 9px;
+        }
+    }
+}
+@media print {
+    .kepala807,
+    .alur807 {
+        display: none;
+    }
+}

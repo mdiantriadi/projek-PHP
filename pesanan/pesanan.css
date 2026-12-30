@@ -1,0 +1,480 @@
+/* ==========================================
+   807 GARAGE
+   HALAMAN PESANAN SAYA
+========================================== */
+
+/* ==========================================
+   1. PENGATURAN DASAR
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    background: #f4f6fa;
+    color: #171b26;
+
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   2. HEADER
+========================================== */
+
+header {
+    background: #111318;
+    color: white;
+}
+
+/* ==========================================
+   3. CONTAINER
+========================================== */
+
+nav,
+main {
+    width: min(1000px, 92%);
+    margin: auto;
+}
+
+/* ==========================================
+   4. PENGATURAN FLEXBOX
+========================================== */
+
+nav,
+.tabs,
+footer,
+.bar,
+article {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* ==========================================
+   5. NAVBAR
+========================================== */
+
+nav {
+    min-height: 76px;
+}
+
+/* ==========================================
+   6. LINK DAN TOMBOL
+========================================== */
+
+a,
+button,
+summary {
+    font: inherit;
+    font-weight: 650;
+
+    color: inherit;
+
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* ==========================================
+   7. LOGO 807 GARAGE
+========================================== */
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -1px;
+
+    white-space: nowrap;
+
+    margin-right: auto;
+}
+
+b {
+    color: #ffd43b;
+}
+
+/* ==========================================
+   8. NAMA AKUN PELANGGAN
+========================================== */
+
+.akun {
+    max-width: 42%;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    color: #ffd43b;
+}
+
+/* ==========================================
+   9. KONTEN UTAMA
+========================================== */
+
+main {
+    padding: 38px 0;
+}
+
+small {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    color: #636e84;
+}
+
+h1 {
+    margin: 4px 0 22px;
+
+    font-size: 34px;
+    letter-spacing: -1.4px;
+}
+
+/* ==========================================
+   10. CARD PESANAN DAN TAB
+========================================== */
+
+section,
+.tabs {
+    background: white;
+
+    border: 1px solid #e4e8ef;
+    border-radius: 20px;
+
+    box-shadow: 0 6px 24px #17203808;
+
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   11. TAB STATUS PESANAN
+========================================== */
+
+.tabs {
+    overflow-x: auto;
+
+    gap: 4px;
+    padding: 8px;
+
+    border-radius: 15px;
+}
+
+.tabs a {
+    flex: 1;
+
+    padding: 11px 10px;
+
+    text-align: center;
+    white-space: nowrap;
+
+    font-size: 13px;
+
+    border-radius: 10px;
+}
+
+/* Efek ketika kursor diarahkan */
+
+.tabs a:hover,
+button:hover {
+    background: #fff3c1;
+}
+
+/* Tab yang sedang aktif */
+
+.tabs a[aria-current] {
+    background: #171b26;
+    color: white;
+}
+
+/* Jumlah pesanan pada tab */
+
+.tabs span {
+    margin-left: 4px;
+
+    color: #637088;
+}
+
+/* Jumlah pesanan pada tab aktif */
+
+.tabs [aria-current] span {
+    color: #ffd43b;
+}
+
+/* ==========================================
+   12. CARD DETAIL PESANAN
+========================================== */
+
+section {
+    padding: 8px 26px 22px;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   13. INFORMASI PESANAN
+========================================== */
+
+.bar,
+article {
+    padding: 18px 0;
+
+    border-bottom: 1px solid #e7ebf2;
+}
+
+.bar {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+p {
+    margin: 4px 0;
+
+    color: #5c677d;
+
+    font-size: 14px;
+}
+
+/* ==========================================
+   14. BADGE STATUS PESANAN
+========================================== */
+
+.badge,
+.note {
+    padding: 7px 13px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    background: #fff3c6;
+    color: #815000;
+}
+
+/* Status pesanan selesai */
+
+.selesai {
+    color: #076546;
+    background: #dcf8ec;
+}
+
+/* Status pesanan dibatalkan */
+
+.batal {
+    color: #a32737;
+    background: #ffe7eb;
+}
+
+/* Status pesanan diproses dan dikirim */
+
+.proses,
+.kirim {
+    color: #2451bc;
+    background: #e7efff;
+}
+
+/* ==========================================
+   15. FOTO PRODUK
+========================================== */
+
+img,
+.placeholder {
+    width: 104px;
+    height: 86px;
+
+    object-fit: contain;
+
+    padding: 6px;
+
+    border-radius: 14px;
+
+    background: #f4f6fa;
+}
+
+/* Tampilan jika foto produk tidak tersedia */
+
+.placeholder {
+    display: grid;
+    place-items: center;
+
+    font-size: 24px;
+    font-weight: 900;
+
+    color: #707b90;
+}
+
+/* ==========================================
+   16. HARGA PRODUK
+========================================== */
+
+article > strong {
+    margin-left: auto;
+}
+
+/* Total harga pesanan */
+
+.harga {
+    font-size: 21px;
+}
+
+/* ==========================================
+   17. DETAIL PESANAN
+========================================== */
+
+summary {
+    padding-top: 16px;
+}
+
+/* ==========================================
+   18. INFORMASI ALAMAT DAN PENGIRIMAN
+========================================== */
+
+.grid {
+    display: grid;
+
+    grid-template-columns: 1.4fr 1fr;
+
+    gap: 18px;
+
+    margin: 16px 0;
+}
+
+/* ==========================================
+   19. FOOTER CARD PESANAN
+========================================== */
+
+footer {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 16px;
+}
+
+/* ==========================================
+   20. TOMBOL AKSI PESANAN
+========================================== */
+
+.btn,
+button {
+    border: none;
+    border-radius: 12px;
+
+    background: #f1f4fa;
+
+    padding: 12px 18px;
+
+    font-size: 14px;
+}
+
+/* Tombol utama */
+
+.btn {
+    display: inline-block;
+
+    background: #ffd43b;
+}
+
+/* Efek hover tombol utama */
+
+.btn:hover {
+    background: #ffc617;
+}
+
+/* ==========================================
+   21. PESANAN KOSONG
+========================================== */
+
+.kosong {
+    text-align: center;
+
+    padding: 48px 20px;
+}
+
+/* ==========================================
+   22. PESANAN YANG DIPILIH
+========================================== */
+
+#pilihan {
+    border-color: #eab807;
+
+    scroll-margin-top: 20px;
+}
+
+/* ==========================================
+   23. RESPONSIVE MOBILE
+   LAYAR MAKSIMAL 620PX
+========================================== */
+
+@media (max-width: 620px) {
+    /* Menyembunyikan menu koleksi */
+
+    nav > a:nth-child(2) {
+        display: none;
+    }
+
+    /* Card pesanan */
+
+    section {
+        padding: 4px 16px 16px;
+    }
+
+    /* Informasi pengiriman */
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Layout produk */
+
+    article {
+        display: grid;
+
+        grid-template-columns: 74px 1fr;
+
+        gap: 8px;
+    }
+
+    /* Harga produk */
+
+    article > strong {
+        grid-column: 2;
+
+        margin: 0;
+    }
+
+    /* Ukuran foto produk */
+
+    img,
+    .placeholder {
+        width: 74px;
+        height: 70px;
+    }
+
+    /* Informasi pesanan */
+
+    .bar {
+        gap: 8px;
+    }
+
+    /* Total harga */
+
+    .harga {
+        font-size: 18px;
+    }
+
+    /* Tombol aksi pesanan */
+
+    footer > * {
+        flex: 1;
+
+        text-align: center;
+
+        padding: 12px 6px;
+    }
+}
